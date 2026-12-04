@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StudioRouteImport } from './routes/_studio'
+import { Route as StudioDesignRouteImport } from './routes/_studio.design'
+import { Route as StudioGalleryRouteImport } from './routes/_studio.gallery'
+import { Route as StudioRecordsRouteImport } from './routes/_studio.records'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/_studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioDesignRoute = StudioDesignRouteImport.update({
+  id: '/design',
+  path: '/design',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioGalleryRoute = StudioGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioRecordsRoute = StudioRecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
+  getParentRoute: () => StudioRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/design': typeof StudioDesignRoute
+  '/gallery': typeof StudioGalleryRoute
+  '/records': typeof StudioRecordsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/design': typeof StudioDesignRoute
+  '/gallery': typeof StudioGalleryRoute
+  '/records': typeof StudioRecordsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_studio': typeof StudioRouteWithChildren
+  '/_studio/design': typeof StudioDesignRoute
+  '/_studio/gallery': typeof StudioGalleryRoute
+  '/_studio/records': typeof StudioRecordsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/design' | '/gallery' | '/records'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/design' | '/gallery' | '/records'
+  id:
+    | '__root__'
+    | '/'
+    | '/_studio'
+    | '/_studio/design'
+    | '/_studio/gallery'
+    | '/_studio/records'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StudioRoute: typeof StudioRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_studio': {
+      id: '/_studio'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_studio/design': {
+      id: '/_studio/design'
+      path: '/design'
+      fullPath: '/design'
+      preLoaderRoute: typeof StudioDesignRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/gallery': {
+      id: '/_studio/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof StudioGalleryRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/records': {
+      id: '/_studio/records'
+      path: '/records'
+      fullPath: '/records'
+      preLoaderRoute: typeof StudioRecordsRouteImport
+      parentRoute: typeof StudioRoute
+    }
   }
 }
 
+interface StudioRouteChildren {
+  StudioDesignRoute: typeof StudioDesignRoute
+  StudioGalleryRoute: typeof StudioGalleryRoute
+  StudioRecordsRoute: typeof StudioRecordsRoute
+}
+
+const StudioRouteChildren: StudioRouteChildren = {
+  StudioDesignRoute: StudioDesignRoute,
+  StudioGalleryRoute: StudioGalleryRoute,
+  StudioRecordsRoute: StudioRecordsRoute,
+}
+
+const StudioRouteWithChildren =
+  StudioRoute._addFileChildren(StudioRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StudioRoute: StudioRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
