@@ -142,8 +142,8 @@ function writeArray<T>(key: string, entries: readonly T[]): void {
   window.localStorage.setItem(key, JSON.stringify(entries));
 }
 
-export function appendEntry<T>(entries: readonly T[], entry: T): T[] {
-  return [...entries, entry];
+export function appendEntry<T>(entries: readonly T[], ...newEntries: T[]): T[] {
+  return [...entries, ...newEntries];
 }
 
 export function loadDesigns(userId: string): DesignCandidate[] {
