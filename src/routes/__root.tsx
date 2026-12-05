@@ -84,12 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "JewelAI — Jewellery design studio" },
       { name: "description", content: "A private digital studio for jewellery design." },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "JewelAI — Jewellery design studio" },
       { property: "og:description", content: "A private digital studio for jewellery design." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
