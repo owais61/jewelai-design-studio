@@ -1,6 +1,6 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { AlertTriangle, Check, CircleCheck, Download, FileImage, Info, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Check, CircleCheck, Download, FileImage, Gem, Info, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { useActiveDemoUser } from "@/components/app-shell";
